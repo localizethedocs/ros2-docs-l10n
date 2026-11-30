@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ROS 2 documentation rolling\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-26 15:15+0000\n"
+"POT-Creation-Date: 2026-11-30 21:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -106,7 +106,7 @@ msgstr ""
 
 #: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:54
 #: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:374
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:459
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:460
 msgid "Linux"
 msgstr ""
 
@@ -119,7 +119,7 @@ msgstr ""
 
 #: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:59
 #: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:378
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:472
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:473
 msgid "Windows"
 msgstr ""
 
@@ -132,7 +132,7 @@ msgstr ""
 
 #: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:64
 #: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:382
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:488
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:489
 msgid "macOS"
 msgstr ""
 
@@ -1082,12 +1082,15 @@ msgid ""
 "  ${PROJECT_NAME}\n"
 "  PRIVATE\n"
 "  include\n"
+"  ${webots_ros2_driver_INCLUDE_DIRS}\n"
 ")\n"
-"ament_target_dependencies(\n"
+"target_link_libraries(\n"
 "  ${PROJECT_NAME}\n"
-"  pluginlib\n"
-"  rclcpp\n"
-"  webots_ros2_driver\n"
+"  PUBLIC\n"
+"  geometry_msgs::geometry_msgs\n"
+"  pluginlib::pluginlib\n"
+"  rclcpp::rclcpp\n"
+"  ${webots_ros2_driver_LIBRARIES}\n"
 ")\n"
 "install(TARGETS\n"
 "  ${PROJECT_NAME}\n"
@@ -1116,10 +1119,14 @@ msgid ""
 "The CMakeLists.txt exports the plugin configuration file with the "
 "``pluginlib_export_plugin_description_file()``, defines a shared library of "
 "the C++ plugin ``src/MyRobotDriver.cpp``, and sets the include and library "
-"dependencies using ``target_link_libraries()``."
+"dependencies using ``target_include_directories()`` and "
+"``target_link_libraries()``. Since ``webots_ros2_driver`` does not export "
+"CMake targets, its headers and libraries are added with the "
+"``webots_ros2_driver_INCLUDE_DIRS`` and ``webots_ros2_driver_LIBRARIES`` "
+"variables instead."
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:450
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:451
 msgid ""
 "The file then installs the library, the directories ``launch``, "
 "``resource``, and ``worlds`` to the ``share/my_package`` directory. Finally, "
@@ -1128,34 +1135,34 @@ msgid ""
 "respectively, and declares the package using ``ament_package()``."
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:455
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:456
 msgid "7 Test the code"
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:461
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:462
 msgid "From a terminal in your ROS 2 workspace run:"
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:463
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:502
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:464
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:503
 msgid ""
 "$ colcon build\n"
 "$ source install/local_setup.bash\n"
 "$ ros2 launch my_package robot_launch.py"
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:469
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:485
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:470
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:486
 msgid ""
 "This will launch the simulation. Webots will be automatically installed on "
 "the first run in case it was not already installed."
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:474
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:475
 msgid "From a terminal in your WSL ROS 2 workspace run:"
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:476
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:477
 msgid ""
 "$ colcon build\n"
 "$ export WEBOTS_HOME=/mnt/c/Program\\ Files/Webots\n"
@@ -1163,13 +1170,13 @@ msgid ""
 "$ ros2 launch my_package robot_launch.py"
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:483
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:484
 msgid ""
 "Be sure to use the ``/mnt`` prefix in front of your path to the Webots "
 "installation folder to access the Windows file system from WSL."
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:490
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:491
 msgid ""
 "On macOS, a local server must be started on the host to start Webots from "
 "the VM. The local server can be downloaded `on the webots-server repository "
@@ -1177,77 +1184,85 @@ msgid ""
 "local_simulation_server.py>`_."
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:493
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:494
 msgid ""
 "In a terminal of the host machine (not in the VM), specify the Webots "
 "installation folder (e.g. ``/Applications/Webots.app``) and start the server "
 "using the following commands:"
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:495
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:496
 msgid ""
 "$ export WEBOTS_HOME=/Applications/Webots.app\n"
 "$ python3 local_simulation_server.py"
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:500
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:501
 msgid ""
 "From a terminal in the Linux VM in your ROS 2 workspace, build and launch "
 "your custom package with:"
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:511
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:512
 msgid ""
 "If you want to install Webots manually, you can download it `here <https://"
 "github.com/cyberbotics/webots/releases/latest>`_."
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:514
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:515
 msgid "Then, open a second terminal and send a command with:"
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:516
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:517
 msgid "$ ros2 topic pub /cmd_vel geometry_msgs/Twist  \"linear: { x: 0.1 }\""
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:520
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:521
 msgid "The robot is now moving forward."
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:524
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:525
 msgid ""
 "At this point, the robot is able to blindly follow your motor commands. But "
 "it will eventually bump into the wall as you order it to move forwards."
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:529
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:530
 msgid ""
 "Close the Webots window, this should also shutdown your ROS nodes started "
 "from the launcher. Close also the topic command with ``Ctrl+C`` in the "
 "second terminal."
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:533
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:534
 msgid "Summary"
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:535
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:536
 msgid ""
 "In this tutorial, you set-up a realistic robot simulation with Webots and "
 "implemented a custom plugin to control the motors of the robot."
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:538
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:539
 msgid "Next steps"
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:540
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:541
 msgid ""
 "To improve the simulation, the robot's sensors can be used to detect "
 "obstacles and avoid them. The second part of the tutorial shows how to "
 "implement such behaviour:"
 msgstr ""
 
-#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:543
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:544
 msgid ":doc:`Setting-Up-Simulation-Webots-Advanced`."
+msgstr ""
+
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:547
+msgid "Related content"
+msgstr ""
+
+#: ../../../source/Integrations-and-related/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst:549
+msgid "Related articles:"
 msgstr ""
