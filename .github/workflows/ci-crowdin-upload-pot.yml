@@ -35,7 +35,7 @@ on:
 
 jobs:
   precondition:
-    if: ${{ ( github.repository == 'localizethedocs/ros2-docs-l10n' ) &&
+    if: ${{ ( github.repository_owner == 'localizethedocs' ) &&
             ( ( github.event_name == 'repository_dispatch' &&
                 github.event.action == 'pr-merged-to-l10n' &&
                 github.event.client_payload.CROWDIN == 'true' ) ||
@@ -110,7 +110,7 @@ jobs:
           fi
 
   get-matrix:
-    if: ${{ ( github.repository == 'localizethedocs/ros2-docs-l10n' ) &&
+    if: ${{ ( github.repository_owner == 'localizethedocs' ) &&
             ( ( github.event_name == 'repository_dispatch' &&
                 github.event.action == 'pr-merged-to-l10n' &&
                 github.event.client_payload.CROWDIN == 'true' ) ||
@@ -142,7 +142,7 @@ jobs:
 
   caller:
     needs: [ 'precondition', 'get-matrix' ]
-    if: ${{ ( github.repository == 'localizethedocs/ros2-docs-l10n' ) &&
+    if: ${{ ( github.repository_owner == 'localizethedocs' ) &&
             ( needs.get-matrix.outputs.MATRIX_NUM != '0' ) &&
             ( ( github.event_name == 'repository_dispatch' &&
                 github.event.action == 'pr-merged-to-l10n' &&
