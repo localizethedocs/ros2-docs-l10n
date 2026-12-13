@@ -300,6 +300,7 @@ endif()
 #]============================================================]
 
 if     (VERSION MATCHES "^(rolling)$"   OR
+        VERSION MATCHES "^(lyrical)$"   OR
         VERSION MATCHES "^(kilted)$"    OR
         VERSION MATCHES "^(jazzy)$"     OR
         VERSION MATCHES "^(iron)$"      OR
