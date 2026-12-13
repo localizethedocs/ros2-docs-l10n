@@ -389,7 +389,7 @@ VERSION=rolling
 git clone --recurse-submodule https://github.com/localizethedocs/ros2-docs-l10n.git
 cd ros2-docs-l10n
 cmake --preset ${LANGUAGE} -DVERSION=${VERSION}
-cmake --build out/build/${LANGUAGE}
+cmake --build --preset ${LANGUAGE}
 ```
 
 您可以透過飛出式導航選單切換到其他可用的語言和版本。
