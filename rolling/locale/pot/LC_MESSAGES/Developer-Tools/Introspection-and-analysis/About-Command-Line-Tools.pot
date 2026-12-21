@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ROS 2 documentation rolling\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-26 15:15+0000\n"
+"POT-Creation-Date: 2026-12-21 17:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -51,7 +51,7 @@ msgid ""
 msgstr ""
 
 #: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:28
-msgid "Table of Contents"
+msgid "Contents"
 msgstr ""
 
 #: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:30
@@ -215,10 +215,12 @@ msgid ""
 "The ROS 2 daemon is automatically started when you first use command-line "
 "tools like ``ros2 node list``, ``ros2 topic list``, or other introspection "
 "commands. If no daemon is running, these tools will instantiate a new daemon "
-"process in the background before executing the requested command."
+"process in the background before executing the requested command. When ROS 2 "
+"security is enabled, these tools do not start or use the daemon, as "
+"described in `Using the Daemon with ROS 2 Security`_."
 msgstr ""
 
-#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:99
+#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:100
 msgid ""
 "The daemon communicates using the localhost network interface (127.0.0.1) "
 "and uses the :doc:`ROS_DOMAIN_ID <../../../ROS-Framework/nodes/About-Domain-"
@@ -231,18 +233,18 @@ msgid ""
 "ports."
 msgstr ""
 
-#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:103
+#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:104
 msgid ""
 "You can run ``ros2 daemon --help`` for more options for interacting with the "
 "daemon, including commands to start, stop, or check the status of the daemon "
 "process."
 msgstr ""
 
-#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:106
+#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:107
 msgid "Running the Daemon in the Foreground"
 msgstr ""
 
-#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:108
+#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:109
 msgid ""
 "For debugging purposes, it can be useful to run the ROS 2 daemon in the "
 "foreground so that its output is printed directly to stdout and stderr. This "
@@ -250,11 +252,11 @@ msgid ""
 "the daemon process itself:"
 msgstr ""
 
-#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:111
+#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:112
 msgid "$ _ros2_daemon --ros-domain-id 0 --rmw-implementation rmw_fastrtps_cpp"
 msgstr ""
 
-#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:115
+#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:116
 msgid ""
 "This will start the daemon without daemonizing, allowing you to observe all "
 "discovery activity and XML-RPC requests in real time. Replace ``--ros-domain-"
@@ -262,26 +264,74 @@ msgid ""
 "setup."
 msgstr ""
 
-#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:120
+#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:121
 msgid ""
 "Make sure to stop any existing daemon instance (``ros2 daemon stop``) before "
 "starting one in the foreground to avoid port conflicts."
 msgstr ""
 
-#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:123
+#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:124
+msgid "Using the Daemon with ROS 2 Security"
+msgstr ""
+
+#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:126
+msgid ""
+"The daemon answers queries from any process on the local host, and it does "
+"not authenticate them. A daemon started from a shell with ROS 2 security "
+"enabled discovers the graph with the security enclave of that shell, and "
+"would expose what it discovers to processes that have no security "
+"credentials."
+msgstr ""
+
+#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:129
+msgid ""
+"For this reason, when ``ROS_SECURITY_ENABLE`` is ``true``, command-line "
+"tools neither start a daemon nor use one that is already running, as if ``--"
+"no-daemon`` were given. Each command discovers the graph with its own "
+"security enclave instead. This takes longer than a query to the daemon, so "
+"use ``--spin-time`` to give the command enough time to discover a secured "
+"network:"
+msgstr ""
+
+#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:133
+msgid "$ ros2 node list --spin-time 3"
+msgstr ""
+
+#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:137
+msgid ""
+"``ros2 daemon start`` still starts the daemon when security is enabled, but "
+"prints a warning, because the daemon then exposes the graph it discovers to "
+"any local process."
+msgstr ""
+
+#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:139
+msgid ""
+"See :doc:`Introducing ROS 2 security <../Launch/Security/Introducing-ros2-"
+"security>` for how to use command-line tools in a secured network."
+msgstr ""
+
+#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:142
 msgid "Implementation"
 msgstr ""
 
-#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:125
+#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:144
 msgid ""
 "The source code for the ``ros2`` command is available at https://github.com/"
 "ros2/ros2cli."
 msgstr ""
 
-#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:127
+#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:146
 msgid ""
 "The ``ros2`` tool has been implemented as a framework that can be extended "
 "via plugins. For example, the `sros2 <https://github.com/ros2/sros2>`__ "
 "package provides a ``security`` sub-command that is automatically detected "
 "by the ``ros2`` tool if the ``sros2`` package is installed."
+msgstr ""
+
+#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:150
+msgid "Related content"
+msgstr ""
+
+#: ../../../source/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.rst:152
+msgid "Related articles:"
 msgstr ""
